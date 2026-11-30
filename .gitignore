@@ -4,3 +4,7 @@ __pycache__/
 target/
 node_modules/
 *.ok
+pacote-*/*/relatorio.html
+pacote-*/*/evidencias/
+projeto-anterior/relatorio.html
+projeto-anterior/evidencias/
