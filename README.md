@@ -88,10 +88,10 @@ cd C:\Projetos\es3-trabalho2-funcionais
 cd pacote-A\desafio
 set BASE_URL=http://127.0.0.1:5000
 python -m pytest -v -k ct09
-pytest -v
+python -m pytest -v
 ```
-- `pytest -v -k ct09` roda só um caso (alguns segundos). Esperado: `1 passed`.
-- `pytest -v` roda a suíte toda (cerca de 1 min com o Chrome visível). Esperado: `14 passed`.
+- `python -m pytest -v -k ct09` roda só um caso (alguns segundos). Esperado: `1 passed`.
+- `python -m pytest -v` roda a suíte toda (cerca de 1 min com o Chrome visível). Esperado: `14 passed`.
 - O `set` vale só para a janela onde foi digitado.
 
 Pacote B – inscrições (precisa da janela 2):
@@ -112,6 +112,7 @@ Para o projeto anterior (produtos-web), ver as seções 2 e 3 abaixo.
 |---|---|
 | `'python' não é reconhecido` | Reinstale o Python marcando *Add python.exe to PATH* e abra um Git CMD novo. |
 | `'pytest' não é reconhecido` | Ambiente não ativado: `.venv\Scripts\activate.bat` na pasta do trabalho. |
+| `'...\pytest.exe' foi bloqueado pela política do Device Guard` | O Windows bloqueou o executável. Use sempre `python -m pytest ...`, como nos comandos acima. |
 | `ModuleNotFoundError: No module named 'flask'` | Faltou o passo 2: `python -m pip install -r sistemas\pacote-A\requirements.txt`. |
 | Todos os testes falham logo no início | O sistema não está no ar ou faltou o `set BASE_URL=...` nesta janela. |
 | Erro ao abrir o Chrome / baixar o driver | Confira se o Chrome está instalado e se há internet na primeira execução. |
@@ -158,8 +159,8 @@ comportamento. Justificativa no relatório (seção do projeto anterior).
 
 ```bash
 export HEADLESS=1          # PowerShell: $env:HEADLESS="1"   (omita para ver o navegador)
-cd pacote-A/exemplo  && pytest -v --html=relatorio.html --self-contained-html
-cd pacote-A/desafio  && pytest -v --html=relatorio.html --self-contained-html
+cd pacote-A/exemplo  && python -m pytest -v --html=relatorio.html --self-contained-html
+cd pacote-A/desafio  && python -m pytest -v --html=relatorio.html --self-contained-html
 cd pacote-B/exemplo  && python -m pytest test_login.py -v --junitxml=resultado_login.xml
 cd pacote-B/desafio  && python -m pytest test_inscricoes.py -v --html=relatorio.html --self-contained-html
 cd projeto-anterior  && python -m pytest test_produtos.py -v --html=relatorio.html --self-contained-html
@@ -174,7 +175,7 @@ foi preenchida com `python ferramentas/gerar_matrizes.py`.
 > ```bat
 > cd pacote-A\desafio
 > set BASE_URL=http://127.0.0.1:5000
-> pytest -v -k ct09
+> python -m pytest -v -k ct09
 > ```
 > O `set` vale só para a janela onde foi digitado.
 
