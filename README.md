@@ -87,7 +87,7 @@ cd C:\Projetos\es3-trabalho2-funcionais
 .venv\Scripts\activate.bat
 cd pacote-A\desafio
 set BASE_URL=http://127.0.0.1:5000
-pytest -v -k ct09
+python -m pytest -v -k ct09
 pytest -v
 ```
 - `pytest -v -k ct09` roda só um caso (alguns segundos). Esperado: `1 passed`.
